@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/letterText"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background"
+    android:paddingStart="@dimen/item_padding"
+    android:paddingTop="@dimen/spacing_small"
+    android:paddingEnd="@dimen/item_padding"
+    android:paddingBottom="@dimen/spacing_small"
+    android:textColor="@color/text_secondary"
+    android:textSize="@dimen/text_body"
+    android:textStyle="bold" />

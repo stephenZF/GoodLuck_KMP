@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 通用空状态视图的可配置属性 -->
+    <declare-styleable name="NullLayout">
+        <attr name="nl_tip" format="string" />
+        <attr name="nl_icon" format="reference" />
+        <attr name="nl_bottom" format="dimension" />
+    </declare-styleable>
+</resources>

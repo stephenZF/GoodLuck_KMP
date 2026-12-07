@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">GoodLuck_KMP</string>
+
+    <!-- 登录 -->
+    <string name="login_title">登录</string>
+    <string name="login_subtitle">请输入账号和密码</string>
+    <string name="login_account_hint">账号</string>
+    <string name="login_password_hint">密码</string>
+    <string name="login_button">登录</string>
+    <string name="login_demo_hint">演示账号：任意非空账号；演示密码：123456</string>
+    <string name="login_error_account_empty">请输入账号</string>
+    <string name="login_error_password_empty">请输入密码</string>
+    <string name="login_error_password_short">密码至少 6 位</string>
+
+    <!-- 国家/国际区号 -->
+    <string name="list_welcome">欢迎，%1$s</string>
+    <string name="country_code_title">国家/国际区号</string>
+    <string name="country_code_total">共 %1$d 个国家/地区</string>
+    <string name="country_code_keyword_hint">搜索国家/地区（中英文）</string>
+    <string name="country_code_initial_zh_label">中文首字母</string>
+    <string name="country_code_initial_en_label">英文首字母</string>
+    <string name="country_code_initial_type_default">zh</string>
+    <string name="country_code_initial_zh">zh</string>
+    <string name="country_code_initial_en">en</string>
+    <string name="country_code_load_network">请求接口数据</string>
+    <string name="country_code_simulate_error">模拟错误（演示）</string>
+    <string name="country_code_empty">暂无数据</string>
+    <string name="country_code_retry">重试</string>
+    <string name="country_code_error_hint">数据加载失败，请重试</string>
+    <string name="country_code_open_api_test">接口测试</string>
+    <string name="country_code_open_player_value">球员身价排行</string>
+
+    <!-- 球员身价排行 -->
+    <string name="player_value_title">球员身价排行</string>
+    <string name="player_value_hint">全部大洲 · 第一页</string>
+    <string name="player_value_empty">暂无身价数据</string>
+
+    <!-- 通用状态视图 -->
+    <string name="common_loading">加载中…</string>
+    <string name="common_no_data">暂无数据</string>
+    <string name="common_retry">重试</string>
+
+    <!-- 通用接口测试页 -->
+    <string name="api_test_title">通用接口测试</string>
+    <string name="api_test_country_codes">国家区号 GET</string>
+    <string name="api_test_player_value_rank">球员身价排行 GET</string>
+    <string name="api_test_json_post">JSON POST（免鉴权）</string>
+    <string name="api_test_multi_upload">选择并上传多文件</string>
+    <string name="api_test_result_hint">结果将显示在这里，完整报文请查看 debug 日志</string>
+
+    <!-- 按统一错误码映射的本地化文案，展示层不直接使用服务端原始报错 -->
+    <string name="error_unknown">未知错误，请稍后重试</string>
+    <string name="error_token_invalid">登录状态已失效，请重新登录</string>
+    <string name="error_token_refresh">登录状态刷新失败，请稍后重试</string>
+    <string name="error_no_permission">您没有权限访问该内容</string>
+    <string name="error_login_invalid">登录信息无效，请重新登录</string>
+    <string name="error_ip_forbidden">当前网络环境无权访问</string>
+    <string name="error_rate_limited">操作过于频繁，请稍后再试</string>
+    <string name="error_missing_parameter">请求参数不完整，请重试</string>
+    <string name="error_account_disabled">账号已被禁用，请使用其他账号</string>
+    <string name="error_no_network">网络连接失败，请检查网络</string>
+    <string name="error_timeout">网络超时，请重试</string>
+    <string name="error_http_client">请求失败，请检查后重试</string>
+    <string name="error_http_server">服务暂时不可用，请稍后重试</string>
+    <string name="error_http_error">网络请求失败，请稍后重试</string>
+    <string name="error_parse">数据解析失败，请稍后重试</string>
+    <string name="error_business">请求失败，请稍后重试</string>
+</resources>

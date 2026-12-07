@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">GoodLuck_KMP</string>
+
+    <!-- Login -->
+    <string name="login_title">Sign in</string>
+    <string name="login_subtitle">Enter your account and password</string>
+    <string name="login_account_hint">Account</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_demo_hint">Demo: any non-empty account; password: 123456</string>
+    <string name="login_error_account_empty">Enter your account</string>
+    <string name="login_error_password_empty">Enter your password</string>
+    <string name="login_error_password_short">Password must be at least 6 characters</string>
+
+    <!-- Country codes -->
+    <string name="list_welcome">Welcome, %1$s</string>
+    <string name="country_code_title">Country / Dialing codes</string>
+    <string name="country_code_total">%1$d countries / regions</string>
+    <string name="country_code_keyword_hint">Search country or region</string>
+    <string name="country_code_initial_zh_label">Chinese initial</string>
+    <string name="country_code_initial_en_label">English initial</string>
+    <string name="country_code_initial_type_default">zh</string>
+    <string name="country_code_initial_zh">zh</string>
+    <string name="country_code_initial_en">en</string>
+    <string name="country_code_load_network">Load from API</string>
+    <string name="country_code_simulate_error">Simulate error</string>
+    <string name="country_code_empty">No data</string>
+    <string name="country_code_retry">Retry</string>
+    <string name="country_code_error_hint">Failed to load data. Please retry.</string>
+    <string name="country_code_open_api_test">API tests</string>
+    <string name="country_code_open_player_value">Player value rank</string>
+
+    <!-- Player value rank -->
+    <string name="player_value_title">Player value ranking</string>
+    <string name="player_value_hint">All continents · First page</string>
+    <string name="player_value_empty">No ranking data</string>
+
+    <!-- Common state view -->
+    <string name="common_loading">Loading…</string>
+    <string name="common_no_data">No data</string>
+    <string name="common_retry">Retry</string>
+
+    <!-- Generic API test screen -->
+    <string name="api_test_title">Generic API tests</string>
+    <string name="api_test_country_codes">GET country codes</string>
+    <string name="api_test_player_value_rank">GET player value rank</string>
+    <string name="api_test_json_post">JSON POST (no auth)</string>
+    <string name="api_test_multi_upload">Pick and upload multiple files</string>
+    <string name="api_test_result_hint">Results appear here; full payloads are in debug logs</string>
+
+    <!-- Localized messages mapped from unified error codes -->
+    <string name="error_unknown">Something went wrong. Please try again later.</string>
+    <string name="error_token_invalid">Your session has expired. Please sign in again.</string>
+    <string name="error_token_refresh">Failed to refresh your session. Please try again.</string>
+    <string name="error_no_permission">You do not have access to this content.</string>
+    <string name="error_login_invalid">Your sign-in information is invalid. Please sign in again.</string>
+    <string name="error_ip_forbidden">This network is not allowed to access the content.</string>
+    <string name="error_rate_limited">Too many requests. Please try again later.</string>
+    <string name="error_missing_parameter">Some required parameters are missing. Please retry.</string>
+    <string name="error_account_disabled">This account has been disabled. Use another account.</string>
+    <string name="error_no_network">Network unavailable. Check your connection.</string>
+    <string name="error_timeout">Network timed out. Please retry.</string>
+    <string name="error_http_client">The request failed. Please check and retry.</string>
+    <string name="error_http_server">The service is temporarily unavailable. Please try later.</string>
+    <string name="error_http_error">The network request failed. Please try again.</string>
+    <string name="error_parse">Failed to parse data. Please try again.</string>
+    <string name="error_business">The request failed. Please try again.</string>
+</resources>

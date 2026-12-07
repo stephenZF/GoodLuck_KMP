@@ -1,0 +1,26 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+androidApp/release/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+
+# 本地详细技术文档，不纳入版本库
+LOCAL_README.md
+
+# 工作区内采集的记忆与临时数据
+.workbuddy/

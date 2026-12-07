@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_500">#FF6750A4</color>
+    <color name="purple_700">#FF3F2B71</color>
+    <color name="teal_200">#FF80DEEA</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="background">#FFF7F7FA</color>
+    <color name="text_primary">#FF1A1C1E</color>
+    <color name="text_secondary">#FF5E6369</color>
+    <color name="error">#FFB3261E</color>
+    <color name="primary">#FF2978FF</color>
+</resources>
