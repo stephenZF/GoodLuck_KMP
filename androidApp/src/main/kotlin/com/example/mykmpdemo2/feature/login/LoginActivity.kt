@@ -13,7 +13,7 @@ import com.example.mykmpdemo2.base.UiError
 import com.example.mykmpdemo2.base.ViewModelFactory
 import com.example.mykmpdemo2.base.displayMessage
 import com.example.mykmpdemo2.databinding.ActivityLoginBinding
-import com.example.mykmpdemo2.data.demo.DemoAuthRepository
+import com.example.mykmpdemo2.data.repository.DemoAuthRepository
 import com.example.mykmpdemo2.di.AppContainer
 import com.example.mykmpdemo2.domain.model.toAuthSession
 import com.example.mykmpdemo2.domain.usecase.LoginUseCase

@@ -46,12 +46,17 @@ class PlayerValueActivity : BaseActivity<ActivityPlayerValueBinding>(
     }
 
     private fun renderState(state: PlayerValueUiState) {
-        binding.playerValueRecyclerView.isVisible = state is PlayerValueUiState.Success
         when (state) {
-            is PlayerValueUiState.Loading -> binding.stateView.showLoading()
-            is PlayerValueUiState.Empty ->
+            is PlayerValueUiState.Loading -> {
+                hideList()
+                binding.stateView.showLoading()
+            }
+            is PlayerValueUiState.Empty -> {
+                hideList()
                 binding.stateView.showEmpty(getString(R.string.player_value_empty))
+            }
             is PlayerValueUiState.Error -> {
+                hideList()
                 if (!handleSessionExpired(state.error.code)) {
                     binding.stateView.showError(
                         content = state.error.displayMessage(this),
@@ -60,12 +65,19 @@ class PlayerValueActivity : BaseActivity<ActivityPlayerValueBinding>(
                 }
             }
             is PlayerValueUiState.Success -> {
-                binding.stateView.hide()
                 adapter.submitList(state.items) {
+                    binding.stateView.hide()
+                    binding.playerValueRecyclerView.isVisible = true
                     binding.playerValueRecyclerView.scrollToPosition(0)
                 }
             }
         }
+    }
+
+    /** 加载/空/错误态先清空旧数据，避免列表重新显示时闪现上一批内容。 */
+    private fun hideList() {
+        binding.playerValueRecyclerView.isVisible = false
+        adapter.submitList(emptyList())
     }
 
     override fun showLoading(isLoading: Boolean) = Unit

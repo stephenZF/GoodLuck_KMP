@@ -19,7 +19,7 @@ class CountryCodeAdapter(
         set(value) {
             if (field != value) {
                 field = value
-                notifyItemRangeChanged(0, itemCount)
+                if (itemCount > 0) notifyItemRangeChanged(0, itemCount)
             }
         }
 

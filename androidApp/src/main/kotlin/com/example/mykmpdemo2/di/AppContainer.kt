@@ -57,7 +57,7 @@ object AppContainer {
             )
         }
 
-        val httpClient = createHttpClient()
+        val httpClient = createHttpClient(BuildConfig.API_BASE_URL)
         val tokenManager = TokenManager(store, KtorTokenRemoteDataSource(httpClient))
         val client = ApiClient(ApiRequestExecutor(httpClient, tokenManager))
         clientInstance = client

@@ -8,6 +8,13 @@ val countryCodesToken: String = providers.gradleProperty("countryCodesToken")
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
 
+// 可选构建参数：API 环境地址；默认测试环境，可用 -PapiBaseUrl=... 覆盖。
+val apiBaseUrl: String = providers.gradleProperty("apiBaseUrl")
+    .orElse("https://api.test.kysports.work/")
+    .get()
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+
 plugins {
     alias(libs.plugins.androidApplication)
 }
@@ -34,6 +41,7 @@ android {
         versionName = "1.0"
 
         buildConfigField("String", "COUNTRY_CODES_TOKEN", "\"$countryCodesToken\"")
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     buildTypes {

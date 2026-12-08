@@ -1,4 +1,4 @@
-package com.example.mykmpdemo2.data.demo
+package com.example.mykmpdemo2.data.repository
 
 import com.example.mykmpdemo2.domain.model.User
 import com.example.mykmpdemo2.domain.repository.AuthRepository

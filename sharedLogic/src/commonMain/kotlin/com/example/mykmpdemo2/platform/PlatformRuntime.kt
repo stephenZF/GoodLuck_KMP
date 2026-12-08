@@ -6,7 +6,6 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.serialization.kotlinx.json.json
-import com.example.mykmpdemo2.network.ApiConfig
 import com.example.mykmpdemo2.network.apiJson
 
 /**
@@ -64,18 +63,26 @@ expect fun platformLog(
     throwable: Throwable? = null,
 )
 
-/** 构建共享 HTTP 客户端；网络引擎由平台提供，其余配置双端一致。 */
-fun createHttpClient(): HttpClient = HttpClient(httpEngineFactory) {
-    // 关闭默认的状态码异常：业务码统一由 ApiRequestExecutor 解析并映射错误码。
-    expectSuccess = false
-    install(ContentNegotiation) {
-        json(apiJson)
-    }
-    install(HttpTimeout) {
-        connectTimeoutMillis = 10_000
-        requestTimeoutMillis = 15_000
-    }
-    defaultRequest {
-        url(ApiConfig.BASE_URL)
+/**
+ * 构建共享 HTTP 客户端；网络引擎由平台提供，其余配置双端一致。
+ *
+ * @param baseUrl 环境服务地址，由宿主注入，例如 https://api.test.example/；
+ *                可带路径前缀，末尾斜杠会自动补齐。
+ */
+fun createHttpClient(baseUrl: String): HttpClient {
+    val normalizedBaseUrl = if (baseUrl.endsWith("/")) baseUrl else "$baseUrl/"
+    return HttpClient(httpEngineFactory) {
+        // 关闭默认的状态码异常：业务码统一由 ApiRequestExecutor 解析并映射错误码。
+        expectSuccess = false
+        install(ContentNegotiation) {
+            json(apiJson)
+        }
+        install(HttpTimeout) {
+            connectTimeoutMillis = 10_000
+            requestTimeoutMillis = 15_000
+        }
+        defaultRequest {
+            url(normalizedBaseUrl)
+        }
     }
 }

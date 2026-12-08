@@ -53,14 +53,14 @@ class ApiRequestExecutorTest {
 
         assertEquals("""{"code":0,"msg":"","data":{}}""", body)
         val headers = requireNotNull(captured).headers
-        assertEquals("Bearer abc123", headers[ApiConfig.HEADER_AUTHORIZATION])
-        assertEquals(ApiConfig.VALUE_CONTENT_TYPE_JSON, headers[ApiConfig.HEADER_CONTENT_TYPE])
-        assertEquals("uuid-123", headers[ApiConfig.HEADER_UUID])
-        assertEquals("Android", headers[ApiConfig.HEADER_PLATFORM])
-        assertEquals("zh", headers[ApiConfig.HEADER_ACCEPT_LANGUAGE])
-        assertEquals("Google", headers[ApiConfig.HEADER_DEVICE_BRAND])
-        assertEquals("Pixel", headers[ApiConfig.HEADER_DEVICE_MODEL])
-        assertNull(headers[ApiConfig.HEADER_TOKEN_RETRY])
+        assertEquals("Bearer abc123", headers[ApiHeaders.HEADER_AUTHORIZATION])
+        assertEquals(ApiHeaders.VALUE_CONTENT_TYPE_JSON, headers[ApiHeaders.HEADER_CONTENT_TYPE])
+        assertEquals("uuid-123", headers[ApiHeaders.HEADER_UUID])
+        assertEquals("Android", headers[ApiHeaders.HEADER_PLATFORM])
+        assertEquals("zh", headers[ApiHeaders.HEADER_ACCEPT_LANGUAGE])
+        assertEquals("Google", headers[ApiHeaders.HEADER_DEVICE_BRAND])
+        assertEquals("Pixel", headers[ApiHeaders.HEADER_DEVICE_MODEL])
+        assertNull(headers[ApiHeaders.HEADER_TOKEN_RETRY])
     }
 
     @Test
@@ -79,7 +79,7 @@ class ApiRequestExecutorTest {
         ) { it }
 
         val headers = requireNotNull(captured).headers
-        assertNull(headers[ApiConfig.HEADER_AUTHORIZATION])
-        assertNotNull(headers[ApiConfig.HEADER_UUID])
+        assertNull(headers[ApiHeaders.HEADER_AUTHORIZATION])
+        assertNotNull(headers[ApiHeaders.HEADER_UUID])
     }
 }

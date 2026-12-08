@@ -9,7 +9,7 @@ import com.example.mykmpdemo2.domain.model.transfer.PageResult
 import com.example.mykmpdemo2.domain.model.transfer.PlayerValueRankMapper
 import com.example.mykmpdemo2.domain.model.transfer.TransferBean
 import com.example.mykmpdemo2.network.ApiClient
-import com.example.mykmpdemo2.network.ApiConfig
+import com.example.mykmpdemo2.network.ApiEndpoints
 import com.example.mykmpdemo2.network.UploadFile
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +26,7 @@ class ApiTestViewModel(private val api: ApiClient) : BaseViewModel() {
 
     fun getCountryCodes() = run("GET 国家/国际区号") {
         val response = api.get<Map<String, List<CountryCodeBean?>?>>(
-            path = ApiConfig.COUNTRY_CODES_PATH,
+            path = ApiEndpoints.CountryCode.PATH,
             parameters = mapOf("initial_type" to "zh", "keyword" to ""),
         )
         val grouped = response.data.toLetterCountryCodeList("zh")
@@ -38,7 +38,7 @@ class ApiTestViewModel(private val api: ApiClient) : BaseViewModel() {
 
     fun getPlayerValueRanks() = run("GET 球员身价排行") {
         val response = api.get<PageResult<TransferBean>>(
-            path = ApiConfig.PLAYER_VALUE_RANK_PATH,
+            path = ApiEndpoints.PlayerValue.PATH,
             parameters = mapOf(
                 "page_num" to 1,
                 "page_size" to 50,
@@ -58,7 +58,7 @@ class ApiTestViewModel(private val api: ApiClient) : BaseViewModel() {
     fun postJson() = run("POST JSON（免鉴权回显）") {
         preview(
             api.postRaw(
-                path = ApiConfig.TEST_JSON_POST_URL,
+                path = ApiEndpoints.Test.JSON_POST_URL,
                 body = "{\"project\":\"GoodLuck_KMP\",\"test\":true}",
                 authenticated = false,
             ),
@@ -69,7 +69,7 @@ class ApiTestViewModel(private val api: ApiClient) : BaseViewModel() {
         if (files.isEmpty()) throw IllegalArgumentException("未选择文件")
         preview(
             api.uploadRaw(
-                path = ApiConfig.USER_ATTACHMENTS_PATH,
+                path = ApiEndpoints.Attachment.PATH,
                 files = files,
                 parameters = mapOf("type" to 1),
                 description = "KMP 多文件上传测试",

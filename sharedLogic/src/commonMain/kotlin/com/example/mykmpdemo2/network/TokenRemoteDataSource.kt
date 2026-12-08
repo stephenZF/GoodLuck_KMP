@@ -52,11 +52,11 @@ class KtorTokenRemoteDataSource(
     override suspend fun refreshToken(): TokenInfo = request(HttpMethod.Put)
 
     private suspend fun request(method: HttpMethod): TokenInfo {
-        val path = ApiConfig.TOKEN_PATH
+        val path = ApiEndpoints.Token.PATH
         val authorization = basicAuthorization()
         val commonHeaders = ApiHeaders.commonHeaders(
             platformHeaders(),
-            ApiConfig.VALUE_CONTENT_TYPE_JSON,
+            ApiHeaders.VALUE_CONTENT_TYPE_JSON,
         )
         val started = monotonicMillis()
         ApiLogger.request(method.value, path, authorization = authorization, body = "{}")
@@ -65,13 +65,13 @@ class KtorTokenRemoteDataSource(
             when (method) {
                 HttpMethod.Post -> client.post(path) {
                     commonHeaders.forEach { (name, value) -> header(name, value) }
-                    header(ApiConfig.HEADER_AUTHORIZATION, authorization)
+                    header(ApiHeaders.HEADER_AUTHORIZATION, authorization)
                     contentType(ContentType.Application.Json)
                     setBody("{}")
                 }
                 else -> client.put(path) {
                     commonHeaders.forEach { (name, value) -> header(name, value) }
-                    header(ApiConfig.HEADER_AUTHORIZATION, authorization)
+                    header(ApiHeaders.HEADER_AUTHORIZATION, authorization)
                     contentType(ContentType.Application.Json)
                     setBody("{}")
                 }

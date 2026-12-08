@@ -79,7 +79,6 @@ class CountryCodeActivity : BaseActivity<ActivityCountryCodeBinding>(
             } else {
                 getString(R.string.country_code_initial_zh)
             }
-            adapter.preferEnglishName = type == getString(R.string.country_code_initial_en)
             viewModel.setInitialType(type)
             viewModel.load(currentKeyword())
         }
@@ -106,14 +105,17 @@ class CountryCodeActivity : BaseActivity<ActivityCountryCodeBinding>(
     }
 
     private fun renderState(state: CountryCodeUiState) {
-        binding.countryRecyclerView.isVisible = state is CountryCodeUiState.Success
-        binding.totalText.isVisible = state is CountryCodeUiState.Success
-
         when (state) {
-            is CountryCodeUiState.Loading -> binding.stateView.showLoading()
-            is CountryCodeUiState.Empty ->
+            is CountryCodeUiState.Loading -> {
+                hideList()
+                binding.stateView.showLoading()
+            }
+            is CountryCodeUiState.Empty -> {
+                hideList()
                 binding.stateView.showEmpty(getString(R.string.country_code_empty))
+            }
             is CountryCodeUiState.Error -> {
+                hideList()
                 if (!handleSessionExpired(state.error.code)) {
                     binding.stateView.showError(
                         content = state.error.displayMessage(this),
@@ -122,13 +124,25 @@ class CountryCodeActivity : BaseActivity<ActivityCountryCodeBinding>(
                 }
             }
             is CountryCodeUiState.Success -> {
-                binding.stateView.hide()
-                adapter.submitList(state.result.toUiItems(viewModel.initialType.value)) {
+                adapter.preferEnglishName =
+                    viewModel.initialType.value == getString(R.string.country_code_initial_en)
+                val items = state.result.toUiItems(viewModel.initialType.value)
+                binding.totalText.text = getString(R.string.country_code_total, state.total)
+                adapter.submitList(items) {
+                    binding.stateView.hide()
+                    binding.countryRecyclerView.isVisible = true
+                    binding.totalText.isVisible = true
                     binding.countryRecyclerView.scrollToPosition(0)
                 }
-                binding.totalText.text = getString(R.string.country_code_total, state.total)
             }
         }
+    }
+
+    /** 加载/空/错误态先清空旧数据，避免列表重新显示时闪现上一批内容。 */
+    private fun hideList() {
+        binding.countryRecyclerView.isVisible = false
+        binding.totalText.isVisible = false
+        adapter.submitList(emptyList())
     }
 
     private fun currentKeyword(): String? =

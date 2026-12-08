@@ -38,7 +38,7 @@ class ApiRequestExecutor(
         method: HttpMethod = HttpMethod.Get,
         parameters: Map<String, Any?> = emptyMap(),
         body: Any? = null,
-        contentType: String? = ApiConfig.VALUE_CONTENT_TYPE_JSON,
+        contentType: String? = ApiHeaders.VALUE_CONTENT_TYPE_JSON,
         extraHeaders: Map<String, String> = emptyMap(),
         authenticated: Boolean = true,
         logBody: String? = null,
@@ -52,8 +52,8 @@ class ApiRequestExecutor(
                 putAll(ApiHeaders.commonHeaders(platformHeaders(), contentType))
                 putAll(extraHeaders)
                 if (authenticated) {
-                    put(ApiConfig.HEADER_AUTHORIZATION, tokenHeader)
-                    if (tokenRetry > 0) put(ApiConfig.HEADER_TOKEN_RETRY, tokenRetry.toString())
+                    put(ApiHeaders.HEADER_AUTHORIZATION, tokenHeader)
+                    if (tokenRetry > 0) put(ApiHeaders.HEADER_TOKEN_RETRY, tokenRetry.toString())
                 }
             }
             val started = monotonicClock()

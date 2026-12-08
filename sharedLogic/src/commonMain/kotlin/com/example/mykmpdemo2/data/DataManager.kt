@@ -7,7 +7,7 @@ import com.example.mykmpdemo2.domain.model.transfer.PageResult
 import com.example.mykmpdemo2.domain.model.transfer.PlayerValueRankMapper
 import com.example.mykmpdemo2.domain.model.transfer.TransferBean
 import com.example.mykmpdemo2.network.ApiClient
-import com.example.mykmpdemo2.network.ApiConfig
+import com.example.mykmpdemo2.network.ApiEndpoints
 
 /**
  * 共享数据层门面，对应参考工程中的 DataManager 职责。
@@ -22,7 +22,7 @@ class DataManager(private val api: ApiClient) {
         keyword: String? = null,
     ): LetterCountryCodeListBean {
         val response = api.get<Map<String, List<CountryCodeBean?>?>>(
-            path = ApiConfig.COUNTRY_CODES_PATH,
+            path = ApiEndpoints.CountryCode.PATH,
             parameters = mapOf(
                 "initial_type" to initialType,
                 "keyword" to keyword,
@@ -38,7 +38,7 @@ class DataManager(private val api: ApiClient) {
         continentId: Long = PlayerValueRankMapper.ALL_CONTINENT_ID,
     ): PageResult<TransferBean> {
         val response = api.get<PageResult<TransferBean>>(
-            path = ApiConfig.PLAYER_VALUE_RANK_PATH,
+            path = ApiEndpoints.PlayerValue.PATH,
             parameters = mapOf(
                 "page_num" to page,
                 "page_size" to pageSize,

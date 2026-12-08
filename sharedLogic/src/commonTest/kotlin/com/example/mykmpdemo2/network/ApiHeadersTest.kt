@@ -20,12 +20,12 @@ class ApiHeadersTest {
     fun commonHeadersMatchAppContextContract() {
         val headers = ApiHeaders.commonHeaders(platform)
 
-        assertEquals(ApiConfig.VALUE_CONTENT_TYPE_JSON, headers[ApiConfig.HEADER_CONTENT_TYPE])
-        assertEquals("uuid-123", headers[ApiConfig.HEADER_UUID])
-        assertEquals("Android", headers[ApiConfig.HEADER_PLATFORM])
-        assertEquals("zh", headers[ApiConfig.HEADER_ACCEPT_LANGUAGE])
-        assertEquals("Google", headers[ApiConfig.HEADER_DEVICE_BRAND])
-        assertEquals("Pixel", headers[ApiConfig.HEADER_DEVICE_MODEL])
+        assertEquals(ApiHeaders.VALUE_CONTENT_TYPE_JSON, headers[ApiHeaders.HEADER_CONTENT_TYPE])
+        assertEquals("uuid-123", headers[ApiHeaders.HEADER_UUID])
+        assertEquals("Android", headers[ApiHeaders.HEADER_PLATFORM])
+        assertEquals("zh", headers[ApiHeaders.HEADER_ACCEPT_LANGUAGE])
+        assertEquals("Google", headers[ApiHeaders.HEADER_DEVICE_BRAND])
+        assertEquals("Pixel", headers[ApiHeaders.HEADER_DEVICE_MODEL])
         assertEquals(6, headers.size)
     }
 
@@ -33,7 +33,7 @@ class ApiHeadersTest {
     fun multipartDoesNotOverrideContentType() {
         val headers = ApiHeaders.commonHeaders(platform, contentType = null)
 
-        assertNull(headers[ApiConfig.HEADER_CONTENT_TYPE])
-        assertEquals("uuid-123", headers[ApiConfig.HEADER_UUID])
+        assertNull(headers[ApiHeaders.HEADER_CONTENT_TYPE])
+        assertEquals("uuid-123", headers[ApiHeaders.HEADER_UUID])
     }
 }
